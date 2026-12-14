@@ -3,10 +3,12 @@
 **Sistema de gestión para empresas de aeroaplicación agrícola** (fumigación aérea de cultivos).
 Reemplaza las planillas en papel y las hojas de cálculo con las que se maneja el día a día de la operación: vuelos, pilotos, aviones, productos y cobros, en un solo lugar.
 
-> 🔒 **Código privado.** Este repositorio es solo una presentación del proyecto. Demo disponible a pedido.
+> 🔒 **Código privado.** Este repositorio es solo una presentación del proyecto. Demo en vivo disponible a pedido.
 
-<!-- CAPTURA PRINCIPAL: dashboard o video corto de demo -->
-<!-- ![Aeroplan](./img/demo.gif) -->
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=s6TnMlXVRbU"><img src="https://img.youtube.com/vi/s6TnMlXVRbU/maxresdefault.jpg" alt="Aeroplan: de la planilla al cobro"></a>
+  <br><sub>▶️ <b>Demo:</b> de la planilla al cobro (clic para ver en YouTube)</sub>
+</p>
 
 ---
 
@@ -21,16 +23,17 @@ Una empresa de aeroaplicación registra cada vuelo a mano: qué piloto voló, en
 - 🛩️ **Flota y mantenimiento**: horas por avión, planes de mantenimiento y cambio de piezas.
 - 🧪 **Productos químicos**: control de stock y de lo aplicado en cada tratamiento.
 - 💰 **Cuentas y cobros**: saldo por productor, movimientos, balance y costo por hora de vuelo.
-- 🗺️ **Recorridos**: visitas a campo sobre mapa.
+- 🗺️ **Mapa**: potreros y recorridos de visita a campo sobre el mapa.
 - 📄 **Reportes en PDF y Excel** listos para mandar al cliente.
 - 🏢 **Multi-empresa**: varias empresas usan el mismo sistema con sus datos totalmente separados, con suscripciones y un panel de administración de plataforma.
 - 🔐 **Roles y permisos** por usuario, auditoría de acciones y cierre de sesiones a distancia.
 
-## Capturas
+## Demos en video
 
-_Próximamente._
-
-<!-- Agregar 3 o 4 capturas: dashboard, planilla de vuelo, libro del piloto, reporte PDF -->
+| De la planilla al cobro | La flota al día | Potreros en el mapa |
+| :---: | :---: | :---: |
+| <a href="https://www.youtube.com/watch?v=s6TnMlXVRbU"><img src="https://img.youtube.com/vi/s6TnMlXVRbU/maxresdefault.jpg" alt="De la planilla al cobro" width="260"></a> | <a href="https://www.youtube.com/watch?v=y7nL9-E2flE"><img src="https://img.youtube.com/vi/y7nL9-E2flE/maxresdefault.jpg" alt="La flota al día" width="260"></a> | <a href="https://www.youtube.com/watch?v=gvgFnYIBuGA"><img src="https://img.youtube.com/vi/gvgFnYIBuGA/maxresdefault.jpg" alt="Potreros en el mapa" width="260"></a> |
+| Del registro del vuelo hasta el cobro al productor | Horas, mantenimiento y piezas de cada avión | Campos y recorridos sobre el mapa |
 
 ## Arquitectura
 
