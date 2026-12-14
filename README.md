@@ -1,55 +1,55 @@
 # ✈️ Aeroplan
 
-**Sistema de gestión para empresas de aeroaplicación agrícola** (fumigación aérea de cultivos).
-Reemplaza las planillas en papel y las hojas de cálculo con las que se maneja el día a día de la operación: vuelos, pilotos, aviones, productos y cobros, en un solo lugar.
+**Management system for agricultural aerial application companies** (crop-dusting).
+It replaces the paper forms and spreadsheets used to run day-to-day operations — flights, pilots, aircraft, chemicals and billing — with a single platform.
 
-> 🔒 **Código privado.** Este repositorio es solo una presentación del proyecto. Demo en vivo disponible a pedido.
+> 🔒 **Private source code.** This repository is a project showcase only. Live demo available on request.
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=s6TnMlXVRbU"><img src="https://img.youtube.com/vi/s6TnMlXVRbU/maxresdefault.jpg" alt="Aeroplan: de la planilla al cobro"></a>
-  <br><sub>▶️ <b>Demo:</b> de la planilla al cobro (clic para ver en YouTube)</sub>
+  <a href="https://www.youtube.com/watch?v=s6TnMlXVRbU"><img src="https://img.youtube.com/vi/s6TnMlXVRbU/maxresdefault.jpg" alt="Aeroplan: from flight log to invoice"></a>
+  <br><sub>▶️ <b>Demo:</b> from flight log to invoice (click to watch on YouTube · Spanish audio)</sub>
 </p>
 
 ---
 
-## El problema
+## The problem
 
-Una empresa de aeroaplicación registra cada vuelo a mano: qué piloto voló, en qué avión, sobre qué cultivo y para qué productor, cuántas horas, qué producto aplicó y cuánto le tiene que cobrar. A eso se suman el libro de vuelo de cada piloto, el vencimiento de licencias y el mantenimiento de los aviones. Con todo en papel, cruzar esa información lleva horas y los errores se pagan caros.
+An aerial application company records every flight by hand: which pilot flew, which aircraft, over which crop, for which farmer, how many hours, which product was applied and how much to bill. On top of that come each pilot's logbook, license expirations and aircraft maintenance. With everything on paper, cross-checking that information takes hours and mistakes are expensive.
 
-## Qué hace
+## Features
 
-- 📋 **Planillas de vuelo y de operador**: carga rápida de cada vuelo con cultivo, zona, producto aplicado y tiempo de vuelo.
-- 👨‍✈️ **Pilotos**: libro de vuelo digital, licencias, habilitaciones y avisos de vencimiento.
-- 🛩️ **Flota y mantenimiento**: horas por avión, planes de mantenimiento y cambio de piezas.
-- 🧪 **Productos químicos**: control de stock y de lo aplicado en cada tratamiento.
-- 💰 **Cuentas y cobros**: saldo por productor, movimientos, balance y costo por hora de vuelo.
-- 🗺️ **Mapa**: potreros y recorridos de visita a campo sobre el mapa.
-- 📄 **Reportes en PDF y Excel** listos para mandar al cliente.
-- 🏢 **Multi-empresa**: varias empresas usan el mismo sistema con sus datos totalmente separados, con suscripciones y un panel de administración de plataforma.
-- 🔐 **Roles y permisos** por usuario, auditoría de acciones y cierre de sesiones a distancia.
+- 📋 **Flight and ground-crew logs**: fast entry of every flight with crop, area, applied product and flight time.
+- 👨‍✈️ **Pilots**: digital logbook, licenses, ratings and expiration alerts.
+- 🛩️ **Fleet and maintenance**: hours per aircraft, maintenance plans and part replacements.
+- 🧪 **Chemicals**: stock control and tracking of what was applied in each treatment.
+- 💰 **Accounts and billing**: balance per farmer, transactions, financial summary and cost per flight hour.
+- 🗺️ **Map**: fields and on-site visit routes on an interactive map.
+- 📄 **PDF and Excel reports** ready to send to clients.
+- 🏢 **Multi-company**: several companies share the same system with fully isolated data, subscriptions and a platform admin panel.
+- 🔐 **Per-user roles and permissions**, audit trail and remote session revocation.
 
-## Demos en video
+## Video demos
 
-| De la planilla al cobro | La flota al día | Potreros en el mapa |
+| From flight log to invoice | Fleet up to date | Fields on the map |
 | :---: | :---: | :---: |
-| <a href="https://www.youtube.com/watch?v=s6TnMlXVRbU"><img src="https://img.youtube.com/vi/s6TnMlXVRbU/maxresdefault.jpg" alt="De la planilla al cobro" width="260"></a> | <a href="https://www.youtube.com/watch?v=y7nL9-E2flE"><img src="https://img.youtube.com/vi/y7nL9-E2flE/maxresdefault.jpg" alt="La flota al día" width="260"></a> | <a href="https://www.youtube.com/watch?v=gvgFnYIBuGA"><img src="https://img.youtube.com/vi/gvgFnYIBuGA/maxresdefault.jpg" alt="Potreros en el mapa" width="260"></a> |
-| Del registro del vuelo hasta el cobro al productor | Horas, mantenimiento y piezas de cada avión | Campos y recorridos sobre el mapa |
+| <a href="https://www.youtube.com/watch?v=s6TnMlXVRbU"><img src="https://img.youtube.com/vi/s6TnMlXVRbU/maxresdefault.jpg" alt="From flight log to invoice" width="260"></a> | <a href="https://www.youtube.com/watch?v=y7nL9-E2flE"><img src="https://img.youtube.com/vi/y7nL9-E2flE/maxresdefault.jpg" alt="Fleet up to date" width="260"></a> | <a href="https://www.youtube.com/watch?v=gvgFnYIBuGA"><img src="https://img.youtube.com/vi/gvgFnYIBuGA/maxresdefault.jpg" alt="Fields on the map" width="260"></a> |
+| From recording a flight to billing the farmer | Hours, maintenance and parts for each aircraft | Fields and routes on the map |
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-    U[Usuario<br/>navegador / celular] --> CF[Cloudflare Tunnel]
+    U[User<br/>browser / phone] --> CF[Cloudflare Tunnel]
     CF --> FE[Frontend<br/>Next.js]
-    CF --> API[API REST<br/>Spring Boot]
+    CF --> API[REST API<br/>Spring Boot]
     API --> DB[(PostgreSQL)]
 ```
 
-- El servidor no expone ningún puerto a internet: todo el tráfico entra por un túnel saliente de Cloudflare.
-- Todo corre en contenedores Docker, con despliegue automático desde GitHub Actions.
-- La base de datos evoluciona con migraciones versionadas (Flyway).
+- The server exposes no ports to the internet: all traffic comes in through an outbound Cloudflare tunnel.
+- Everything runs in Docker containers, with automated deployment from GitHub Actions.
+- The database evolves through versioned migrations (Flyway).
 
-## Stack
+## Tech stack
 
 ![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot_3-6DB33F?style=flat&logo=springboot&logoColor=white)
@@ -61,14 +61,14 @@ flowchart LR
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat&logo=cloudflare&logoColor=white)
 
-- **Backend:** Java 21, Spring Boot 3, Spring Security con JWT, JPA, Flyway, Apache POI.
-- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS, Zod, Leaflet (mapas), jsPDF.
-- **Calidad:** más de 130 archivos de pruebas automáticas — Vitest y Playwright en el frontend, JUnit con Testcontainers (PostgreSQL real) en el backend, y CI en cada cambio.
+- **Backend:** Java 21, Spring Boot 3, Spring Security with JWT, JPA, Flyway, Apache POI.
+- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS, Zod, Leaflet (maps), jsPDF.
+- **Quality:** 130+ automated test files — Vitest and Playwright on the frontend, JUnit with Testcontainers (real PostgreSQL) on the backend, and CI on every change.
 
-## Estado
+## Status
 
-En producción.
+In production.
 
 ---
 
-Desarrollado por [Pedro Kazlauskas](https://github.com/PK4210).
+Built by [Pedro Kazlauskas](https://github.com/PK4210).
